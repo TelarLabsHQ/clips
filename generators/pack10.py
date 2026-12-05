@@ -254,11 +254,37 @@ def full_curtain(col, seed):
         img = img * light[..., None]
         yield np.clip(tone(img, 1.5), 0, 1)
 
+def soft_curtain(col, seed):
+    """bright curtain with wide, shallow pleats (low contrast), good behind text and logos"""
+    rng = np.random.default_rng(seed)
+    P = 175 * S
+    ny = yy / H
+    ph = rng.uniform(0, TAU, 3)
+    colv = np.asarray(col, np.float32); hi = np.clip(colv * 1.25 + .06, 0, 1)
+    for f in range(N):
+        t = f / N
+        sw = .07 * ny ** 1.5 * np.sin(TAU * t + xx / W * 2.4 + ny * 1.1 + ph[0])
+        u = xx / P + .22 * np.sin(xx / (P * 2.3) + ph[1]) + .14 * np.sin(xx / (P * 1.3) + ph[2]) + .10 * np.sin(xx / (P * 5.1) + 2.0) + sw
+        c = .5 + .5 * np.cos(TAU * u)
+        side = .5 + .5 * np.sin(TAU * u)
+        sh = .78 + .16 * c + .06 * side                             # shallow: the folds only shade a little
+        img = colv * sh[..., None] + hi * (.05 * c ** 2)[..., None]
+        img = img * (1 + .02 * (nap() - 1) / .045)[..., None]
+        lx = W * (.5 + .2 * np.sin(TAU * t))
+        light = .90 + .14 * np.exp(-(((xx - lx) / (W * .6)) ** 2 + ((yy - H * .4) / (H * .8)) ** 2))
+        img = img * (light * (.94 + .06 * (1 - ny)))[..., None]
+        yield np.clip(img, 0, 1)
+
+def maroon_soft(): return soft_curtain([.38, .065, .12], 211)
+def green_soft(): return soft_curtain([.06, .25, .16], 212)
+def blue_soft(): return soft_curtain([.09, .15, .36], 213)
+
 def maroon_curtain(): return full_curtain([.30, .018, .05], 201)
 def green_curtain(): return full_curtain([.012, .16, .085], 202)
 def blue_curtain(): return full_curtain([.02, .05, .26], 203)
 
-C = {'maroon-velvet-curtain-loop': maroon_curtain,
+C = {'maroon-soft-curtain-loop': maroon_soft, 'green-soft-curtain-loop': green_soft, 'blue-soft-curtain-loop': blue_soft,
+     'maroon-velvet-curtain-loop': maroon_curtain,
      'emerald-green-velvet-curtain-loop': green_curtain,
      'royal-blue-velvet-curtain-loop': blue_curtain,
      'maroon-velvet-stage-curtain-loop': maroon,
