@@ -229,7 +229,39 @@ def emerald_gold():
         img += glowify(g, 1.3, 4, 12) * .55
         yield np.clip(tone(img, 1.55), 0, 1)
 
-C = {'maroon-velvet-stage-curtain-loop': maroon,
+# ---------------------------------------------------------------- curtain only: full frame, big pleats
+def full_curtain(col, seed):
+    """velvet filling the whole frame with wide, deep pleats; sways from the top, soft light drifts across"""
+    rng = np.random.default_rng(seed)
+    P = 240 * S
+    ny = yy / H
+    ph = rng.uniform(0, TAU, 3)
+    for f in range(N):
+        t = f / N
+        sw = .13 * ny ** 1.5 * np.sin(TAU * t + xx / W * 2.4 + ny * 1.1 + ph[0])
+        u = (xx / P + .30 * np.sin(xx / (P * 2.3) + ph[1]) + .18 * np.sin(xx / (P * 1.3) + ph[2])
+             + .12 * np.sin(xx / (P * 4.7) + 1.0) + sw)
+        c = .5 + .5 * np.cos(TAU * u)                             # round pleats: broad lit fronts, narrow deep creases
+        front = c ** .55; crease = 1 - np.exp(-(c / .13) ** 2) * .72
+        side = .5 + .5 * np.sin(TAU * u)                          # light comes a little from one side
+        colv = np.asarray(col, np.float32); hi = np.clip(colv * 1.7 + .05, 0, 1)
+        sh = (.08 + .92 * front * (.75 + .25 * side)) * crease
+        img = colv * sh[..., None] + hi * (.28 * c ** 6 * side)[..., None]
+        img = img * nap()[..., None]
+        lx = W * (.5 + .22 * np.sin(TAU * t))
+        light = .80 + .65 * np.exp(-(((xx - lx) / (W * .55)) ** 2 + ((yy - H * .38) / (H * .75)) ** 2))
+        light *= .82 + .18 * (1 - ny)                              # a little darker toward the floor
+        img = img * light[..., None]
+        yield np.clip(tone(img, 1.5), 0, 1)
+
+def maroon_curtain(): return full_curtain([.30, .018, .05], 201)
+def green_curtain(): return full_curtain([.012, .16, .085], 202)
+def blue_curtain(): return full_curtain([.02, .05, .26], 203)
+
+C = {'maroon-velvet-curtain-loop': maroon_curtain,
+     'emerald-green-velvet-curtain-loop': green_curtain,
+     'royal-blue-velvet-curtain-loop': blue_curtain,
+     'maroon-velvet-stage-curtain-loop': maroon,
      'black-gold-stage-spotlights-loop': black_gold,
      'emerald-gold-stage-glitter-loop': emerald_gold}
 
