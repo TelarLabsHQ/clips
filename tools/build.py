@@ -634,3 +634,4 @@ if __name__ == '__main__':
     # old *.pages.dev address: send fresh visitors to the real domain (tools/home_domain.py)
     import home_domain as _hd; _hd.inject(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public'))
     import sitemap_lastmod as _sl; _sl.stamp(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public'))
+    import ai_ready as _ai; _ai.apply(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public'), 'Telar Clips', 'https://clips.telarlabs.net', 'Free motion backgrounds, illustrated scenes and green screens for videos, church and school programs, greetings and reels. Full HD seamless loops, free to download with no sign-up, including vertical 9:16 versions.', ('/maker/',), category='MultimediaApplication', skip_prefixes=('/clip/',))
