@@ -6405,5 +6405,38 @@
     "green_screen": true,
     "fps": 30,
     "batch": 11
+  },
+  {
+    "id": "three-wise-men-following-star-scene",
+    "title": "Three Wise Men Following the Star",
+    "category": "Illustrated Scenes",
+    "description": "The three wise men ride their camels across moonlit desert dunes, following a bright star toward a distant town under a deep blue starry sky. Seamless 10.3-second loop, 1920×1080. Illustrated scene by Telar Labs, made with AI-assisted illustration.",
+    "uses": "Christmas and Epiphany programs, nativity plays, church slides and carol lyrics, Three Kings Day greetings, Advent devotions",
+    "tags": [
+      "Three Wise Men",
+      "Magi",
+      "Three Kings",
+      "Epiphany",
+      "Christmas",
+      "nativity",
+      "star of Bethlehem",
+      "camels",
+      "desert",
+      "night",
+      "illustrated",
+      "animated scene",
+      "loop"
+    ],
+    "file": "three-wise-men-following-star-scene.mp4",
+    "poster": "three-wise-men-following-star-scene-poster.jpg",
+    "duration": 10.33,
+    "width": 1920,
+    "height": 1080,
+    "loop": true,
+    "green_screen": false,
+    "fps": 30,
+    "illustrated": true,
+    "src": "three-wise-men-following-star-scene",
+    "batch": 6
   }
 ]
